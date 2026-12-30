@@ -1,0 +1,15 @@
+Ubuntu 24.04.5 LTS
+Docker 29.1.3
+prometheus running
+pushgateway running
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+http://pushgateway:9091/metrics up
+up
+{'__name__': 'up', 'instance': 'pushgateway:9091', 'job': 'pushgateway'} 1
+batch_rows
+{'__name__': 'batch_rows', 'job': 'nightly'} 42
+DELETE HTTP 202
+absent(batch_rows{job="nightly"})
+{'job': 'nightly'} 1
